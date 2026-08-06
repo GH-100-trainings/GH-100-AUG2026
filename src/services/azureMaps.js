@@ -1,0 +1,63 @@
+import { config } from '../config.js';
+
+const { baseUrl, apiVersion, subscriptionKey } = config.azureMaps;
+
+async function callAzureMaps(path, params) {
+  const url = new URL(`${baseUrl}${path}`);
+  url.searchParams.set('api-version', apiVersion);
+  url.searchParams.set('subscription-key', subscriptionKey);
+  for (const [key, value] of Object.entries(params)) {
+    url.searchParams.set(key, value);
+  }
+
+  const response = await fetch(url);
+  if (!response.ok) {
+    const body = await response.text();
+    throw new Error(
+      `Azure Maps request failed (${response.status} ${response.statusText}): ${body}`
+    );
+  }
+  return response.json();
+}
+
+// Resolve a free-form location query to coordinates via the Azure Maps Search API.
+export async function geocode(query) {
+  const data = await callAzureMaps('/search/address/json', {
+    query,
+    limit: 1,
+  });
+
+  const result = data.results?.[0];
+  if (!result) {
+    throw new Error(`No coordinates found for query: ${query}`);
+  }
+
+  return {
+    latitude: result.position.lat,
+    longitude: result.position.lon,
+    address: result.address?.freeformAddress,
+  };
+}
+
+// Fetch current weather conditions for the given coordinates.
+export async function getCurrentWeather({ latitude, longitude }) {
+  const data = await callAzureMaps('/weather/currentConditions/json', {
+    query: `${latitude},${longitude}`,
+  });
+
+  const current = data.results?.[0];
+  if (!current) {
+    throw new Error(
+      `No weather data found for coordinates: ${latitude},${longitude}`
+    );
+  }
+
+  return {
+    phrase: current.phrase,
+    temperature: current.temperature,
+    realFeelTemperature: current.realFeelTemperature,
+    relativeHumidity: current.relativeHumidity,
+    wind: current.wind,
+    observedAt: current.dateTime,
+  };
+}
