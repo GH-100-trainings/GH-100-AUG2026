@@ -5,6 +5,7 @@ export const supportedCities = [
   { id: 'new-york', name: 'New York', query: 'New York, NY, USA' },
   { id: 'london', name: 'London', query: 'London, UK' },
   { id: 'tokyo', name: 'Tokyo', query: 'Tokyo, Japan' },
+  { id: 'singapore', name: 'Singapore', query: 'Singapore' },
   { id: 'sydney', name: 'Sydney', query: 'Sydney, NSW, Australia' },
   { id: 'paris', name: 'Paris', query: 'Paris, France' },
 ];
