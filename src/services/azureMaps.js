@@ -20,14 +20,9 @@ async function callAzureMaps(path, params) {
   return response.json();
 }
 
-// Resolve a free-form location query to coordinates via the Azure Maps Search API.
-export async function geocode(query) {
-  const data = await callAzureMaps('/search/address/json', {
-    query,
-    limit: 1,
-  });
-
-  const result = data.results?.[0];
+// Pure parsers are exported separately so they can be unit tested without network access.
+export function parseGeocodeResponse(data, query) {
+  const result = data?.results?.[0];
   if (!result) {
     throw new Error(`No coordinates found for query: ${query}`);
   }
@@ -39,17 +34,10 @@ export async function geocode(query) {
   };
 }
 
-// Fetch current weather conditions for the given coordinates.
-export async function getCurrentWeather({ latitude, longitude }) {
-  const data = await callAzureMaps('/weather/currentConditions/json', {
-    query: `${latitude},${longitude}`,
-  });
-
-  const current = data.results?.[0];
+export function parseCurrentWeather(data) {
+  const current = data?.results?.[0];
   if (!current) {
-    throw new Error(
-      `No weather data found for coordinates: ${latitude},${longitude}`
-    );
+    throw new Error('No current weather data in response.');
   }
 
   return {
@@ -63,18 +51,10 @@ export async function getCurrentWeather({ latitude, longitude }) {
   };
 }
 
-// Fetch today's daily forecast (min/max temperature and summary) for coordinates.
-export async function getDailyForecast({ latitude, longitude }) {
-  const data = await callAzureMaps('/weather/forecast/daily/json', {
-    query: `${latitude},${longitude}`,
-    duration: 1,
-  });
-
-  const today = data.forecasts?.[0];
+export function parseDailyForecast(data) {
+  const today = data?.forecasts?.[0];
   if (!today) {
-    throw new Error(
-      `No forecast data found for coordinates: ${latitude},${longitude}`
-    );
+    throw new Error('No forecast data in response.');
   }
 
   return {
@@ -93,4 +73,33 @@ export async function getDailyForecast({ latitude, longitude }) {
     },
     summary: data.summary?.phrase,
   };
+}
+
+// Resolve a free-form location query to coordinates via the Azure Maps Search API.
+export async function geocode(query) {
+  const data = await callAzureMaps('/search/address/json', {
+    query,
+    limit: 1,
+  });
+
+  return parseGeocodeResponse(data, query);
+}
+
+// Fetch current weather conditions for the given coordinates.
+export async function getCurrentWeather({ latitude, longitude }) {
+  const data = await callAzureMaps('/weather/currentConditions/json', {
+    query: `${latitude},${longitude}`,
+  });
+
+  return parseCurrentWeather(data);
+}
+
+// Fetch today's daily forecast (min/max temperature and summary) for coordinates.
+export async function getDailyForecast({ latitude, longitude }) {
+  const data = await callAzureMaps('/weather/forecast/daily/json', {
+    query: `${latitude},${longitude}`,
+    duration: 1,
+  });
+
+  return parseDailyForecast(data);
 }

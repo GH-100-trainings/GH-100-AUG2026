@@ -7,7 +7,10 @@
   "scripts": {
     "start": "node src/server.js",
     "dev": "node --watch src/server.js",
-    "test": "node --test"
+    "build": "node --check src/server.js && node --check src/app.js && node --check public/app.js",
+    "test": "node --test",
+    "test:backend": "node --test test/azureMaps.test.js test/routes.test.js",
+    "test:frontend": "node --test test/frontend.test.js"
   },
   "engines": {
     "node": ">=18"

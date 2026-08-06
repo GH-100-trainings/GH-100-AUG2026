@@ -1,14 +1,4 @@
-// Map Azure Maps weather iconCode (1-44) to a single weather emoji.
-const ICON_EMOJI = {
-  1: '☀️', 2: '☀️', 3: '⛅', 4: '⛅', 5: '🌤️',
-  6: '☁️', 7: '☁️', 8: '☁️', 11: '🌫️', 12: '🌦️',
-  13: '🌦️', 14: '🌦️', 15: '⛈️', 16: '⛈️', 17: '⛈️',
-  18: '🌧️', 19: '🌨️', 20: '🌨️', 21: '🌨️', 22: '❄️',
-  23: '❄️', 24: '🧊', 25: '🌨️', 26: '🌧️', 29: '🌨️',
-  30: '🥵', 31: '🥶', 32: '💨', 33: '🌙', 34: '🌙',
-  35: '☁️', 36: '☁️', 37: '🌙', 38: '☁️', 39: '🌦️',
-  40: '🌦️', 41: '⛈️', 42: '⛈️', 43: '🌨️', 44: '❄️',
-};
+import { weatherEmoji, formatTemperature, groupByCountry } from './format.js';
 
 const statusEl = document.getElementById('status');
 const dashboardEl = document.getElementById('countries');
@@ -57,16 +47,6 @@ function initTheme() {
   });
 }
 
-function weatherEmoji(iconCode) {
-  return ICON_EMOJI[iconCode] ?? '🌡️';
-}
-
-function formatTemperature(temperature) {
-  if (!temperature || temperature.value == null) return '—';
-  const unit = temperature.unit ?? 'C';
-  return `${Math.round(temperature.value)}°${unit}`;
-}
-
 async function fetchJson(url) {
   const res = await fetch(url);
   if (!res.ok) throw new Error(`Request failed: ${res.status}`);
@@ -96,22 +76,6 @@ async function loadCities() {
 function flagImage(countryCode, country) {
   const code = String(countryCode).toLowerCase();
   return `<img class="country-flag" src="https://flagcdn.com/${code}.svg" alt="${country} flag" width="40" height="30" loading="lazy" />`;
-}
-
-// Group the flat city list into { country, countryCode, cities: [] }.
-function groupByCountry(cities) {
-  const groups = new Map();
-  for (const city of cities) {
-    if (!groups.has(city.country)) {
-      groups.set(city.country, {
-        country: city.country,
-        countryCode: city.countryCode,
-        cities: [],
-      });
-    }
-    groups.get(city.country).cities.push(city);
-  }
-  return [...groups.values()];
 }
 
 function cityCard(city, weather, index) {

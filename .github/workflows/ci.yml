@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  # 1. Build first.
+  build:
+    uses: ./.github/workflows/build.yml
+
+  # 2. Security scanning only runs against code that builds.
+  codeql:
+    needs: build
+    uses: ./.github/workflows/codeql.yml
+    permissions:
+      contents: read
+      security-events: write
+      actions: read
+
+  # 3. Gate: fails on any high/critical dependency or CodeQL finding.
+  security-gate:
+    needs: codeql
+    uses: ./.github/workflows/security-gate.yml
+    permissions:
+      contents: read
+      security-events: read
+
+  # 4. Tests run only after the security gate passes.
+  test-backend:
+    needs: security-gate
+    uses: ./.github/workflows/test-backend.yml
+    secrets:
+      AZURE_MAPS_KEY: ${{ secrets.AZURE_MAPS_KEY }}
+
+  test-frontend:
+    needs: security-gate
+    uses: ./.github/workflows/test-frontend.yml
