@@ -54,6 +54,7 @@ export async function getCurrentWeather({ latitude, longitude }) {
 
   return {
     phrase: current.phrase,
+    iconCode: current.iconCode,
     temperature: current.temperature,
     realFeelTemperature: current.realFeelTemperature,
     relativeHumidity: current.relativeHumidity,
