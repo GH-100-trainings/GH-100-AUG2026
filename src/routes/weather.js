@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import { supportedCities, findCity } from '../cities.js';
-import { geocode, getCurrentWeather } from '../services/azureMaps.js';
+import { geocode, getCurrentWeather, getDailyForecast } from '../services/azureMaps.js';
 
 export const weatherRouter = Router();
 
@@ -57,5 +57,38 @@ weatherRouter.get('/weather', async (req, res) => {
   } catch (err) {
     console.error(err);
     res.status(502).json({ error: 'Failed to retrieve weather data.' });
+  }
+});
+
+// Detail view data: coordinates for the map plus current conditions and today's forecast.
+// Usage: GET /api/cities/{id}/detail
+weatherRouter.get('/cities/:id/detail', async (req, res) => {
+  const match = supportedCities.find((entry) => entry.id === req.params.id.toLowerCase());
+  if (!match) {
+    return res.status(404).json({ error: `Unsupported city: ${req.params.id}` });
+  }
+
+  try {
+    const coordinates = await geocode(match.query);
+    const [weather, forecast] = await Promise.all([
+      getCurrentWeather(coordinates),
+      getDailyForecast(coordinates),
+    ]);
+
+    res.json({
+      city: {
+        id: match.id,
+        city: match.city,
+        country: match.country,
+        countryCode: match.countryCode,
+        timezone: match.timezone,
+      },
+      coordinates,
+      weather,
+      forecast,
+    });
+  } catch (err) {
+    console.error(err);
+    res.status(502).json({ error: 'Failed to retrieve city detail.' });
   }
 });

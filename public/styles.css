@@ -1,5 +1,73 @@
+[data-bs-theme='light'] {
+  --app-bg: #f4f6fa;
+  --surface-bg: #ffffff;
+  --surface-border: rgba(15, 23, 42, 0.09);
+  --surface-hover: #ffffff;
+  --tile-bg: #f8fafc;
+  --text-main: #0f172a;
+  --text-dim: #64748b;
+  --shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px rgba(15, 23, 42, 0.06);
+  --shadow-hover: 0 2px 4px rgba(15, 23, 42, 0.06), 0 14px 32px rgba(15, 23, 42, 0.1);
+}
+
+[data-bs-theme='dark'] {
+  --app-bg: #0b1120;
+  --surface-bg: #141c2f;
+  --surface-border: rgba(255, 255, 255, 0.09);
+  --surface-hover: #1a2440;
+  --tile-bg: #1a2338;
+  --text-main: #e2e8f0;
+  --text-dim: #94a3b8;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-hover: 0 12px 28px rgba(0, 0, 0, 0.45);
+}
+
+body {
+  min-height: 100vh;
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  background: var(--app-bg);
+  color: var(--text-main);
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.app-title {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.surface {
+  background: var(--surface-bg);
+  border: 1px solid var(--surface-border);
+  border-radius: 1rem;
+  box-shadow: var(--shadow);
+}
+
+.text-dim {
+  color: var(--text-dim);
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--surface-bg);
+  border: 1px solid var(--surface-border);
+  border-radius: 999px;
+  color: var(--text-main);
+  padding: 0.45rem 0.9rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  box-shadow: var(--shadow);
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.theme-toggle:hover {
+  background: var(--surface-hover);
+  box-shadow: var(--shadow-hover);
+}
+
 .weather-emoji {
-  font-size: 2.5rem;
+  font-size: 2.75rem;
   line-height: 1;
 }
 
@@ -7,20 +75,90 @@
   width: 40px;
   height: 30px;
   object-fit: cover;
-  border-radius: 3px;
-  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.12);
+  border-radius: 6px;
+  box-shadow: 0 0 0 1px var(--surface-border);
+}
+
+.country-title {
+  font-weight: 600;
+  letter-spacing: -0.01em;
 }
 
 .temp-value {
-  font-size: 2rem;
+  font-size: 2.25rem;
   font-weight: 600;
+  letter-spacing: -0.03em;
 }
 
 .city-card {
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
 }
 
 .city-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1);
+  transform: translateY(-4px);
+  background: var(--surface-hover);
+  box-shadow: var(--shadow-hover);
+}
+
+/* Staggered fade-in so content settles in place rather than drifting around. */
+.fade-in {
+  animation: fade-in 0.45s ease both;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.stat-tile {
+  background: var(--tile-bg);
+  border: 1px solid var(--surface-border);
+  border-radius: 0.75rem;
+  padding: 0.9rem 1rem;
+  height: 100%;
+}
+
+.hero-temp {
+  font-size: clamp(3rem, 9vw, 4.5rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+#map {
+  height: 380px;
+  width: 100%;
+  border-radius: 0.75rem;
+  border: 1px solid var(--surface-border);
+}
+
+.leaflet-container {
+  background: var(--tile-bg);
+}
+
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: var(--surface-bg);
+  color: var(--text-main);
+}
+
+@media (max-width: 576px) {
+  #map {
+    height: 260px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-in,
+  .city-card {
+    animation: none;
+    transition: none;
+  }
 }

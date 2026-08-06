@@ -62,3 +62,35 @@ export async function getCurrentWeather({ latitude, longitude }) {
     observedAt: current.dateTime,
   };
 }
+
+// Fetch today's daily forecast (min/max temperature and summary) for coordinates.
+export async function getDailyForecast({ latitude, longitude }) {
+  const data = await callAzureMaps('/weather/forecast/daily/json', {
+    query: `${latitude},${longitude}`,
+    duration: 1,
+  });
+
+  const today = data.forecasts?.[0];
+  if (!today) {
+    throw new Error(
+      `No forecast data found for coordinates: ${latitude},${longitude}`
+    );
+  }
+
+  return {
+    date: today.date,
+    minTemperature: today.temperature?.minimum,
+    maxTemperature: today.temperature?.maximum,
+    day: {
+      iconCode: today.day?.iconCode,
+      phrase: today.day?.iconPhrase,
+      precipitationProbability: today.day?.precipitationProbability,
+    },
+    night: {
+      iconCode: today.night?.iconCode,
+      phrase: today.night?.iconPhrase,
+      precipitationProbability: today.night?.precipitationProbability,
+    },
+    summary: data.summary?.phrase,
+  };
+}
