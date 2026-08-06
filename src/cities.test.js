@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { supportedCities, findCity } from './cities.js';
 
 test('supportedCities covers Australia, Singapore and India with reference data', () => {
-  const countries = supportedCities.map((c) => c.country).sort();
+  const countries = [...new Set(supportedCities.map((c) => c.country))].sort();
   assert.deepEqual(countries, ['Australia', 'India', 'Singapore']);
 
   for (const entry of supportedCities) {
