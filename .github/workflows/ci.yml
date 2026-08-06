@@ -42,3 +42,13 @@ jobs:
   test-frontend:
     needs: security-gate
     uses: ./.github/workflows/test-frontend.yml
+
+  # 5. Only publish an image built from tested code; pushes to GHCR on main only.
+  docker:
+    needs: [test-backend, test-frontend]
+    uses: ./.github/workflows/docker.yml
+    with:
+      push: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
+    permissions:
+      contents: read
+      packages: write
