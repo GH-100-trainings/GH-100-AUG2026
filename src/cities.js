@@ -14,6 +14,16 @@ export const supportedCities = [
     query: 'Sydney, NSW, Australia',
   },
   {
+    id: 'melbourne',
+    city: 'Melbourne',
+    country: 'Australia',
+    countryCode: 'AU',
+    flag: '🇦🇺',
+    coordinates: { latitude: -37.8136, longitude: 144.9631 },
+    timezone: 'Australia/Melbourne',
+    query: 'Melbourne, VIC, Australia',
+  },
+  {
     id: 'singapore',
     city: 'Singapore',
     country: 'Singapore',
@@ -32,6 +42,16 @@ export const supportedCities = [
     coordinates: { latitude: 28.6139, longitude: 77.209 },
     timezone: 'Asia/Kolkata',
     query: 'New Delhi, India',
+  },
+  {
+    id: 'mumbai',
+    city: 'Mumbai',
+    country: 'India',
+    countryCode: 'IN',
+    flag: '🇮🇳',
+    coordinates: { latitude: 19.076, longitude: 72.8777 },
+    timezone: 'Asia/Kolkata',
+    query: 'Mumbai, Maharashtra, India',
   },
 ];
 
