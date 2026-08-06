@@ -1,6 +1,7 @@
-// Reference data for the cities the demo backend supports. Coordinates are used
-// to display the city location on a map in the frontend, and the `query` string
-// is what we send to the Azure Maps Search API to resolve coordinates for weather.
+// Reference data for the cities the demo backend supports (Australia, Singapore,
+// and India). Coordinates are used to display the city location on a map in the
+// frontend, and the `query` string is what we send to the Azure Maps Search API
+// to resolve coordinates for weather.
 export const supportedCities = [
   {
     id: 'sydney',
