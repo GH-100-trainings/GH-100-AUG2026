@@ -113,10 +113,54 @@ insecure reaches the container registry.
 
 ### The pipeline
 
+```mermaid
+flowchart LR
+   subgraph DEV["Development branch: epic-3-cicd"]
+      WORK["Work we do<br/>Build the weather app<br/>Add frontend and backend tests<br/>Define security and Docker workflows"]
+      COMMIT["Commit and push changes"]
+      WORK --> COMMIT
+   end
+
+   COMMIT --> PR["Open pull request to main"]
+
+   subgraph CI["Continuous Integration (CI): validate every proposed change"]
+      BUILD["Build<br/>Install dependencies and check code"]
+      CODEQL["CodeQL<br/>Scan application code"]
+      GATE["Security gate<br/>Block high or critical findings"]
+      BACKEND["Backend tests"]
+      FRONTEND["Frontend tests"]
+      IMAGE["Build container and smoke-test it<br/>Do not publish from a pull request"]
+
+      BUILD --> CODEQL --> GATE
+      GATE --> BACKEND
+      GATE --> FRONTEND
+      BACKEND --> IMAGE
+      FRONTEND --> IMAGE
+   end
+
+   PR --> BUILD
+   IMAGE --> RESULT{"All CI checks pass?"}
+   RESULT -- "No: fix the branch" --> WORK
+   RESULT -- "Yes: review and merge" --> MAIN["main branch"]
+
+   subgraph CD["Continuous Delivery (CD): keep main ready to release"]
+      RECHECK["Run the CI checks again on main"]
+      PUBLISH["Build and publish the tested image"]
+      GHCR["GitHub Packages (GHCR)<br/>latest and sha commit tags"]
+
+      RECHECK --> PUBLISH --> GHCR
+   end
+
+   MAIN --> RECHECK
 ```
-build → codeql → security-gate → test-backend  ┐
-                                 test-frontend ┴→ docker
-```
+
+The left side represents the **work on the feature branch**. The middle is
+**Continuous Integration**: GitHub Actions automatically proves that a proposed
+change builds, is secure, passes its tests, and produces a healthy container.
+The right side is **Continuous Delivery**: after the reviewed change reaches
+`main`, the pipeline validates it again and publishes a release-ready container
+image. This repository demonstrates delivery to a registry, not automatic
+deployment to a live environment.
 
 Each stage is its own small workflow, composed by
 [`ci.yml`](.github/workflows/ci.yml) using `needs:` and reusable
