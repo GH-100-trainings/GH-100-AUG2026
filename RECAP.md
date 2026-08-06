@@ -130,8 +130,20 @@ These capabilities enable large organizations to operate GitHub in a controlled 
 
 - Course Landing Page: [https://aka.ms/CourseGH-100](https://aka.ms/CourseGH-100)
 - Study Guide: [https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-100](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-100)
+- AI Transformation Leader Certification: [https://learn.microsoft.com/en-us/credentials/certifications/ai-transformation-leader/](https://learn.microsoft.com/en-us/credentials/certifications/ai-transformation-leader/?practice-assessment-type=certification)
 - Microsoft Learn GitHub Training Catalog: [https://learn.microsoft.com/en-us/training/browse/?resource_type=course&terms=Github](https://learn.microsoft.com/en-us/training/browse/?resource_type=course&terms=Github)
 - Module: Introduction to GitHub: [https://learn.microsoft.com/en-us/training/modules/introduction-to-github/](https://learn.microsoft.com/en-us/training/modules/introduction-to-github/)
+
+### GitHub Fundamentals: Administration Basics and Product Features, Part 1 of 2
+
+1. [**Lab 1: Exercise - A Guided Tour of GitHub (30 minutes)**](https://learn.microsoft.com/en-us/training/modules/introduction-to-github/6-guided-tour-of-github/?ns-enrollment-type=learningpath&ns-enrollment-id=learn.github.github-administration-products-1)
+2. [**Lab 2: Exercise - Secure Your Repository's Supply Chain (15 minutes)**](https://learn.microsoft.com/en-us/training/modules/maintain-secure-repository-github/3-security-strategy-essentials/?ns-enrollment-type=learningpath&ns-enrollment-id=learn.github.github-administration-products-1)
+
+### GitHub Fundamentals: Administration Basics and Product Features, Part 2 of 2
+
+3. [**Lab 3: Change Commit History (20 minutes)**](https://learn.microsoft.com/en-us/training/modules/manage-sensitive-data-security-policies/5-exercise/?ns-enrollment-type=learningpath&ns-enrollment-id=learn.github.github-administration-products-2)
+4. [**Lab 4: Exercise - Use a Repository Secret in a GitHub Actions Workflow (15 minutes)**](https://learn.microsoft.com/en-us/training/modules/manage-github-actions-enterprise/exercise/?ns-enrollment-type=learningpath&ns-enrollment-id=learn.github.github-administration-products-2)
+5. [**Lab 5: Exercise - Publish to a GitHub Packages Registry (25 minutes)**](https://learn.microsoft.com/en-us/training/modules/github-actions-packages/3-exercise-github-packages-docker-registry/?ns-enrollment-type=learningpath&ns-enrollment-id=learn.github.github-administration-products-2)
 
 ### Recommended Next Learning
 
